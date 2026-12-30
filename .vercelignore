@@ -1,0 +1,14 @@
+# Never upload these to Vercel, even by accident
+*.csv
+data/
+backups/
+.env
+.env.*
+.venv/
+tools/tests/
+.pytest_cache/
+.DS_Store
+scripts/
+tests/
+tools/demo_data.py
+.githooks/

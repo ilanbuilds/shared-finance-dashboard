@@ -1,0 +1,112 @@
+{
+  "database.quota": {
+    "service": "Database (Neon)", "urgent": true,
+    "cause": "The database used up this month's free limit for running time or data transfer",
+    "fix": "Your data is safe, but the site and weekly updates stop until the next billing month. To get back sooner, upgrade the plan in Neon."
+  },
+  "database.storage": {
+    "service": "Database (Neon)", "urgent": true,
+    "cause": "The database is out of storage",
+    "fix": "You can still see existing data, but nothing new can be saved. Upgrade the plan in Neon, or move to another Postgres service."
+  },
+  "database.storage_soon": {
+    "service": "Database (Neon)", "urgent": false,
+    "cause": "The database has used over 80% of its storage",
+    "fix": "Nothing has failed yet. Plan an upgrade in Neon before it fills up and stops saving."
+  },
+  "database.connections": {
+    "service": "Database (Neon)", "urgent": true,
+    "cause": "Too many connections to the database at once",
+    "fix": "This usually clears within a few minutes. If it keeps happening, check how the site connects."
+  },
+  "database.password": {
+    "service": "Database (Neon)", "urgent": true,
+    "cause": "The database refused the saved password",
+    "fix": "The password was probably changed in Neon. Update DATABASE_URL in the private settings."
+  },
+  "database.unreachable": {
+    "service": "Database (Neon)", "urgent": true,
+    "cause": "The database could not be reached",
+    "fix": "Wait a minute and try again. If it continues, open Neon and check its status and your usage."
+  },
+  "database.other": {
+    "service": "Database (Neon)", "urgent": true,
+    "cause": "The database reported an unexpected error",
+    "fix": "Try again. If it continues, look at the error log."
+  },
+  "simplefin.limit": {
+    "service": "Bank feed (SimpleFIN)", "urgent": true,
+    "cause": "Too many bank updates were requested in one day",
+    "fix": "Don't run the update again today, because SimpleFIN can cut off access. Try again tomorrow."
+  },
+  "simplefin.payment": {
+    "service": "Bank feed (SimpleFIN)", "urgent": true,
+    "cause": "SimpleFIN says payment is required",
+    "fix": "Check your subscription on SimpleFIN. Balances stay at their last saved value until then."
+  },
+  "simplefin.access": {
+    "service": "Bank feed (SimpleFIN)", "urgent": true,
+    "cause": "SimpleFIN refused access",
+    "fix": "Access was removed or cut off. Create a new setup token on SimpleFIN and connect again."
+  },
+  "simplefin.unreachable": {
+    "service": "Bank feed (SimpleFIN)", "urgent": false,
+    "cause": "SimpleFIN could not be reached",
+    "fix": "This is usually temporary. Run the update again later today or wait for the next one."
+  },
+  "simplefin.other": {
+    "service": "Bank feed (SimpleFIN)", "urgent": false,
+    "cause": "SimpleFIN reported a problem",
+    "fix": "Sign in to SimpleFIN to see details."
+  },
+  "simplefin.bank_login": {
+    "service": "Bank feed (SimpleFIN)", "urgent": true, "perAccount": true,
+    "cause": "The bank needs you to sign in again on SimpleFIN",
+    "fix": "Open SimpleFIN, choose the bank and sign in again."
+  },
+  "simplefin.bank": {
+    "service": "Bank feed (SimpleFIN)", "urgent": false, "perAccount": true,
+    "cause": "SimpleFIN is having trouble with this bank",
+    "fix": "This is usually temporary. If it lasts over a week, reconnect the bank on SimpleFIN."
+  },
+  "simplefin.account": {
+    "service": "Bank feed (SimpleFIN)", "urgent": false, "perAccount": true,
+    "cause": "SimpleFIN is having trouble with this account",
+    "fix": "This is usually temporary. If it lasts over a week, reconnect the bank on SimpleFIN."
+  },
+  "simplefin.missing": {
+    "service": "Bank feed (SimpleFIN)", "urgent": true, "perAccount": true,
+    "cause": "This account is missing from the bank feed",
+    "fix": "Check that it's still selected on SimpleFIN. If you closed it, turn it off on the Accounts page."
+  },
+  "simplefin.currency": {
+    "service": "Bank feed (SimpleFIN)", "urgent": false, "perAccount": true,
+    "cause": "Account is not in US dollars",
+    "fix": "Turn it off on the Accounts page and add its value by hand."
+  },
+  "update.missed": {
+    "service": "Weekly update", "urgent": true,
+    "cause": "No update has run in the last 10 days",
+    "fix": "The schedule may be off, or Vercel may have paused it after a usage limit. Check Schedules and Usage in Vercel."
+  },
+  "update.stopped": {
+    "service": "Weekly update", "urgent": true,
+    "cause": "The last update started but never finished",
+    "fix": "Run it again. If it stops twice, check the database's storage and look at the error log."
+  },
+  "update.other": {
+    "service": "Weekly update", "urgent": true,
+    "cause": "The update stopped unexpectedly",
+    "fix": "Run it again. If it continues, look at the error log."
+  },
+  "site.paused": {
+    "service": "Website (Vercel)", "urgent": true,
+    "cause": "Vercel has paused the site",
+    "fix": "This usually means a usage limit was reached. Open Usage in Vercel to see which one, then wait for it to reset or upgrade."
+  },
+  "site.down": {
+    "service": "Website (Vercel)", "urgent": true,
+    "cause": "The website is not working",
+    "fix": "Check your internet first. Then open Vercel and look at the latest deployment and usage."
+  }
+}

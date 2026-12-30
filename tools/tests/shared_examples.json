@@ -1,0 +1,112 @@
+{
+  "note": "Python and the website must both match these. Test keys: DATA_KEY is bytes 0-31, INDEX_KEY is bytes 32-63. \"classify\" checks that both count money the same way.",
+  "encryption": [
+    {
+      "text": "-12345",
+      "context": "transactions.amount:abc",
+      "nonce": "AAAAAAAAAAAAAAAA",
+      "encrypted": "v1.AAAAAAAAAAAAAAAAI42H7YEZTGVc4x8IN8c5/b6LsN9Pmg=="
+    },
+    {
+      "text": "CAFÉ & CO",
+      "context": "transactions.description:abc",
+      "nonce": "AQEBAQEBAQEBAQEB",
+      "encrypted": "v1.AQEBAQEBAQEBAQEBNIKj9uGlTkaXG5Fz/80My3sMuGqdblUtkc8="
+    },
+    {
+      "text": "",
+      "context": "accounts.name:x",
+      "nonce": "AgICAgICAgICAgIC",
+      "encrypted": "v1.AgICAgICAgICAgICEtNhVaEiOEw6Ofngimhtaw=="
+    }
+  ],
+  "ids": [
+    {
+      "parts": [
+        "account",
+        "sam",
+        "harbor checking"
+      ],
+      "id": "cd1d1a5f79947f6a4ed2340360ef13fb7b234d871d6c3c77f560d6fd58fcc957"
+    },
+    {
+      "parts": [
+        "merchant",
+        "CAFÉ"
+      ],
+      "id": "98d114000c8602c633024c2b817a1854b3651b5f34661170b83210e29161e02b"
+    }
+  ],
+  "classify": [
+    {
+      "category": "Income",
+      "categoryKind": "income",
+      "cents": 100,
+      "accountKind": "checking",
+      "expected": "income"
+    },
+    {
+      "category": "Groceries",
+      "categoryKind": "by_sign",
+      "cents": -100,
+      "accountKind": "checking",
+      "expected": "expense"
+    },
+    {
+      "category": "Groceries",
+      "categoryKind": "by_sign",
+      "cents": 100,
+      "accountKind": "checking",
+      "expected": "income"
+    },
+    {
+      "category": "Credit Card Payments",
+      "categoryKind": "by_sign",
+      "cents": -100,
+      "accountKind": "checking",
+      "expected": "expense"
+    },
+    {
+      "category": "Credit Card Payments",
+      "categoryKind": "by_sign",
+      "cents": 100,
+      "accountKind": "credit card",
+      "expected": "transfer"
+    },
+    {
+      "category": "Shopping",
+      "categoryKind": "by_sign",
+      "cents": 100,
+      "accountKind": "credit card",
+      "expected": "income"
+    },
+    {
+      "category": "Investments",
+      "categoryKind": "transfer",
+      "cents": -100,
+      "accountKind": "checking",
+      "expected": "transfer"
+    },
+    {
+      "category": "Savings Contributions",
+      "categoryKind": "transfer",
+      "cents": -100,
+      "accountKind": "checking",
+      "expected": "transfer"
+    },
+    {
+      "category": "Savings Withdrawals",
+      "categoryKind": "transfer",
+      "cents": 100,
+      "accountKind": "checking",
+      "expected": "transfer"
+    },
+    {
+      "category": "Uncategorized",
+      "categoryKind": "by_sign",
+      "cents": 0,
+      "accountKind": "checking",
+      "expected": "other"
+    }
+  ]
+}

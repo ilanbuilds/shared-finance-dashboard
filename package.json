@@ -1,0 +1,38 @@
+{
+  "name": "shared-finance-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.ts",
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "test": "tsc --noEmit && vitest run",
+    "test:lock": "next build && node scripts/test-lock.ts",
+    "test:outage": "next build && node scripts/test-outage.ts",
+    "test:demo": "next build && node scripts/test-demo.ts",
+    "check:private": "node scripts/check-private.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.0",
+    "better-auth": "^1.7.32",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

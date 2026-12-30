@@ -1,0 +1,6 @@
+cryptography>=45
+psycopg[binary]>=3.2
+python-dotenv>=1.0
+requests>=2.32
+vercel-schedules>=0.1.6
+pytest>=8

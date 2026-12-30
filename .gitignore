@@ -1,0 +1,25 @@
+# Never save financial data or secrets in version history
+*.csv
+data/
+backups/
+.env
+.env.*
+!.env.example
+
+# Not source code
+.venv/
+.tmp/
+.vercel/
+.next/
+node_modules/
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# Next.js
+node_modules/
+.next/
+next-env.d.ts
+tsconfig.tsbuildinfo
+*.db
+*.sqlite*

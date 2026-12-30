@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "schedules": {
+    "bank": {
+      "root": "tools",
+      "entrypoint": "scheduled",
+      "runtime": "python"
+    }
+  }
+}
