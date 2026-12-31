@@ -2,9 +2,11 @@
 
 A private website that shows a couple's money in one place: net worth, spending, budgets, bills and savings. It updates from their banks each week.
 
-**Everything shown here is made up.** Alex and Sam don't exist, and neither do their banks or accounts. The version I use is separate and private.
+**Everything shown here is made up.** Alex and Sam don't exist, and neither do their banks or accounts. Our own version is separate and private.
 
-## Try it
+**[Try the live demo](https://shared-finance-demo.vercel.app)**
+
+## Run it yourself
 
 You need [Node.js 24](https://nodejs.org) or newer. No database, account or settings are needed.
 

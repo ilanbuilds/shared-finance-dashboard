@@ -108,6 +108,10 @@ try {
     ].join("|"),
   );
   check(private_.test(await (await get("/", allowed)).text()), "an allowed person should see data");
+  for (const path of pages) {
+    const { headers } = await get(path, allowed);
+    check(!headers.has("vercel-cdn-cache-control") && /no-store/.test(headers.get("cache-control") ?? ""), `${path} must never be kept as a shared copy`);
+  }
   for (const [who, cookie] of Object.entries(intruders)) {
     for (const path of pages) {
       // The second request is the background kind Next.js uses between pages

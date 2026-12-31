@@ -21,6 +21,13 @@ try {
     check(page.status === 200, `${path} should open without signing in`);
     check((await page.text()).includes("Made-up data"), `${path} should say the data is made up`);
   }
+  // Pages are shared between visitors, so one person's choices must not change them
+  for (const path of ["/", "/budgets?view=Sam"]) {
+    const [plain, dark] = await Promise.all(["", "theme=dark"].map((cookie) => fetch(SITE + path, { headers: { cookie } })));
+    check(plain!.headers.get("vercel-cdn-cache-control")?.includes("max-age") === true, `${path} should allow saved copies`);
+    check(!plain!.headers.get("content-security-policy")?.includes("nonce"), `${path} shouldn't carry a one-time value`);
+    check((await plain!.text()) === (await dark!.text()), `${path} should be the same for everyone`);
+  }
   const auth = await fetch(`${SITE}/api/auth/ok`);
   check(auth.status === 404, "sign-in shouldn't exist in the demo");
   const manifest = JSON.parse(readFileSync(".next/server/server-reference-manifest.json", "utf8"));
@@ -32,7 +39,7 @@ try {
     const reply = await fetch(`${SITE}/accounts`, { method: "POST", headers: { origin: SITE, "next-action": id }, body });
     check((await reply.text()).includes("This is a demo"), `${exportedName} should be refused`);
   }
-  check(checks >= 28, "some saves weren't found");
+  check(checks >= 34, "some saves weren't found");
   console.log(`The demo works: ${checks} checks passed`);
 } finally {
   site.kill();
